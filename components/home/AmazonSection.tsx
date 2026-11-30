@@ -3,56 +3,6 @@
 import Image from "next/image";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
 
-// Amazon wordmark + smile — SVG inline so no external resource needed
-function AmazonLogo({
-  textColor = "#000",
-  smileColor = "#FF9900",
-  height = 36,
-}: {
-  textColor?: string;
-  smileColor?: string;
-  height?: number;
-}) {
-  const w = height * 4.2;
-  return (
-    <svg
-      width={w}
-      height={height}
-      viewBox="0 0 168 40"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Amazon"
-      role="img"
-    >
-      <text
-        x="2"
-        y="29"
-        fill={textColor}
-        fontSize="30"
-        fontWeight="800"
-        fontFamily="'Arial Black', 'Arial Bold', Arial, sans-serif"
-        letterSpacing="-0.5"
-      >
-        amazon
-      </text>
-      {/* Smile arrow — from base of 'a' to tip of 'n' */}
-      <path
-        d="M14 36 Q84 50 148 36"
-        stroke={smileColor}
-        strokeWidth="3.5"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path
-        d="M144 32 L148 36 L144 40"
-        stroke={smileColor}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-    </svg>
-  );
-}
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
@@ -223,7 +173,8 @@ export default function AmazonSection() {
 
           {/* Amazon logo */}
           <div className="mb-2">
-            <AmazonLogo textColor={INK} smileColor={AMZN_ORANGE} height={38} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/amazon-logo.svg" alt="amazon" height={38} style={{ display: "block", objectFit: "contain" }} />
           </div>
 
           <h2
@@ -309,7 +260,8 @@ export default function AmazonSection() {
                 ((e.currentTarget as HTMLElement).style.background = AMZN_ORANGE)
               }
             >
-              <AmazonLogo textColor="#000" smileColor="#000" height={18} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/amazon-logo.svg" alt="amazon" height={18} style={{ display: "block", objectFit: "contain" }} />
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
                 Shop Now
               </span>
