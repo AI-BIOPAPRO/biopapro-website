@@ -156,12 +156,12 @@ export default function CheckoutPage() {
 
         {/* Back */}
         <button
-          onClick={() => router.back()}
+          onClick={() => router.push("/products")}
           className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] mb-10 transition-opacity hover:opacity-70"
           style={{ color: MUTED }}
         >
           <ArrowLeft size={13} strokeWidth={2.5} />
-          Back
+          Back to Products
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-10 items-start">
