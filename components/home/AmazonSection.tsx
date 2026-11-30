@@ -174,7 +174,7 @@ export default function AmazonSection() {
           {/* Amazon logo */}
           <div className="mb-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/amazon-logo.svg" alt="amazon" height={38} style={{ display: "block", objectFit: "contain" }} />
+            <img src="/amazon-logo.svg" alt="amazon" width={126} height={38} style={{ display: "block" }} />
           </div>
 
           <h2
@@ -261,7 +261,7 @@ export default function AmazonSection() {
               }
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/amazon-logo.svg" alt="amazon" height={18} style={{ display: "block", objectFit: "contain" }} />
+              <img src="/amazon-logo.svg" alt="amazon" width={60} height={18} style={{ display: "block" }} />
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
                 Shop Now
               </span>

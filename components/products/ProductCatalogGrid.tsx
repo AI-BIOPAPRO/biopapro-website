@@ -300,7 +300,7 @@ function ProductDrawer({ product, onClose }: { product: BioProduct; onClose: () 
                   onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "#FF9900")}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/amazon-logo.svg" alt="amazon" height={16} style={{ display: "block", objectFit: "contain" }} />
+                  <img src="/amazon-logo.svg" alt="amazon" width={53} height={16} style={{ display: "block" }} />
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]">Shop Now</span>
                 </a>
               )}
