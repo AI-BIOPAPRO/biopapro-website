@@ -133,7 +133,7 @@ export default function CheckoutPage() {
           value={form[name]}
           onChange={(e) => setForm((p) => ({ ...p, [name]: e.target.value }))}
           placeholder={placeholder}
-          className="w-full px-4 py-3 rounded-xl font-sans text-[14px] outline-none transition-all duration-200"
+          className="w-full px-4 py-3 rounded-xl text-[14px] outline-none transition-all duration-200"
           style={{
             background:  CREAM2,
             border:      `1.5px solid ${errors[name] ? "#B5533C" : "rgba(26,71,49,0.15)"}`,
@@ -232,7 +232,7 @@ export default function CheckoutPage() {
                     <Image src={product.primaryImage} alt={product.name} fill className="object-cover" sizes="52px" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-sans font-bold text-[12px] leading-tight truncate" style={{ fontFamily: "'Outfit', sans-serif", color: INK }}>
+                    <p className="font-bold text-[12px] leading-tight truncate" style={{ fontFamily: "'Outfit', sans-serif", color: INK }}>
                       {product.name}
                     </p>
                     <p className="font-mono text-[10px] mt-0.5" style={{ color: MUTED }}>
@@ -251,7 +251,7 @@ export default function CheckoutPage() {
               <div className="flex items-center justify-between mb-5">
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: MUTED }}>Total</span>
                 <span
-                  className="font-sans font-black text-[22px]"
+                  className="font-black text-[22px]"
                   style={{ fontFamily: "'Outfit', sans-serif", color: INK, letterSpacing: "-0.025em" }}
                 >
                   ₹{total.toLocaleString("en-IN")}
