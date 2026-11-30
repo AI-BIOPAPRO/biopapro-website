@@ -393,19 +393,41 @@ function ProductCard({
 
         {/* Amazon available badge */}
         {AMAZON_URLS[product.id] && !product.isIndividuallyPacked && (
-          <div className="absolute top-3 right-3 z-10">
+          <a
+            href={AMAZON_URLS[product.id]}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            aria-label="Buy on Amazon"
+            className="absolute top-3 right-3 z-10 inline-flex flex-col items-center rounded-xl"
+            style={{ background: "#FF9900", padding: "7px 11px 6px" }}
+          >
+            {/* amazon wordmark — HTML text renders sharply at any size */}
             <span
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md"
-              style={{ background: "rgba(255,153,0,0.92)", color: "#000" }}
+              style={{
+                fontFamily:    "'Arial Black', 'Arial Bold', Arial, sans-serif",
+                fontWeight:    900,
+                fontSize:      "15px",
+                letterSpacing: "-0.5px",
+                lineHeight:    1,
+                color:         "#000",
+                display:       "block",
+              }}
             >
-              {/* Amazon smile icon */}
-              <svg width="34" height="12" viewBox="0 0 168 50" xmlns="http://www.w3.org/2000/svg" aria-label="amazon">
-                <text x="2" y="34" fill="#000" fontSize="34" fontWeight="800" fontFamily="'Arial Black', Arial, sans-serif" letterSpacing="-0.5">amazon</text>
-                <path d="M14 43 Q84 58 148 43" stroke="#000" strokeWidth="4" strokeLinecap="round" fill="none"/>
-                <path d="M144 38 L148 43 L144 48" stroke="#000" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-              </svg>
+              amazon
             </span>
-          </div>
+            {/* smile arrow */}
+            <svg
+              width="52"
+              height="7"
+              viewBox="0 0 52 7"
+              xmlns="http://www.w3.org/2000/svg"
+              style={{ overflow: "visible", display: "block", marginTop: "2px" }}
+            >
+              <path d="M1 1.5 Q26 10 50 1.5" stroke="#000" strokeWidth="1.8" strokeLinecap="round" fill="none"/>
+              <path d="M46.5 -0.5 L50.5 1.5 L46.5 3.5" stroke="#000" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+            </svg>
+          </a>
         )}
 
         {/* Hover overlay — cert tags */}
