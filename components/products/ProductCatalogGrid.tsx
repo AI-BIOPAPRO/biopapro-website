@@ -444,51 +444,29 @@ function ProductCard({
           className="flex items-center justify-between pt-3 mt-auto border-t"
           style={{ borderColor: "rgba(26,71,49,0.1)" }}
         >
-          <div>
+          <div className="min-w-0">
             {product.retailPrice ? (
               <>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: "rgba(122,107,84,0.6)" }}>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] whitespace-nowrap" style={{ color: "rgba(122,107,84,0.6)" }}>
                   Pack of {product.retailPackSize ?? product.pcsPerBag}
                 </span>
                 <p
-                  className="font-sans font-black text-[16px] mt-0.5 leading-none"
-                  style={{ fontFamily: "'Outfit', sans-serif", color: GREEN, letterSpacing: "-0.02em" }}
+                  style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: "1.05rem", color: GREEN, letterSpacing: "-0.02em", lineHeight: 1, marginTop: 2 }}
                 >
                   ₹{product.retailPrice}
                 </p>
               </>
             ) : (
               <>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: "rgba(122,107,84,0.6)" }}>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] whitespace-nowrap" style={{ color: "rgba(122,107,84,0.6)" }}>
                   Min. Order
                 </span>
                 <p className="font-mono text-[10px] font-bold mt-0.5" style={{ color: INK }}>{product.moq}</p>
               </>
             )}
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2 flex-shrink-0 ml-2">
             {product.retailPrice && <AddToCartButton product={product} />}
-            <Link
-              href={`/contact?category=${encodeURIComponent(product.category)}&sku=${encodeURIComponent(product.name)}#inquiry-form`}
-              className="inline-flex items-center justify-center w-[30px] h-[30px] transition-all duration-200 rounded-lg"
-              style={{ border: "1px solid rgba(26,71,49,0.14)", color: MUTED }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.borderColor = GREEN;
-                el.style.color = GREEN;
-                el.style.background = "rgba(26,71,49,0.07)";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.borderColor = "rgba(26,71,49,0.14)";
-                el.style.color = MUTED;
-                el.style.background = "transparent";
-              }}
-              aria-label={`Request a quote for ${product.name}`}
-              title="Request a quote"
-            >
-              <ArrowUpRight size={13} strokeWidth={2.5} />
-            </Link>
             <button
               onClick={() => onOpen(product)}
               className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] px-3 py-2 transition-all duration-200 rounded-lg"
@@ -507,7 +485,7 @@ function ProductCard({
               }}
               aria-label={`View details for ${product.name}`}
             >
-              View Specs
+              Specs
               <ChevronRight size={9} strokeWidth={2.5} />
             </button>
           </div>
