@@ -260,9 +260,10 @@ export default function AmazonSection() {
                 ((e.currentTarget as HTMLElement).style.background = AMZN_ORANGE)
               }
             >
-              <span style={{ fontFamily: "'Arial Black', 'Helvetica Neue', Arial, sans-serif", fontWeight: 900, fontSize: 15, letterSpacing: "-0.3px", lineHeight: 1, color: "#000" }}>amazon</span>
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
-                · Shop Now
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/amazon-logo.svg" alt="amazon" width={90} height={27} style={{ display: "block", width: "90px", height: "27px", flexShrink: 0 }} />
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] flex-shrink-0">
+                Shop Now
               </span>
               <ExternalLink
                 size={12}
