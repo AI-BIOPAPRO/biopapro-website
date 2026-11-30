@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
       // Product photography (Shopify CDN on the biopapro.com domain)
       { protocol: "https", hostname: "biopapro.com", pathname: "/cdn/**" },
     ],
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     minimumCacheTTL: 2592000, // 30 days — CDN images are versioned, safe to cache long
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 64, 96, 128, 256, 384],
