@@ -246,7 +246,7 @@ export default function AmazonSection() {
             )}
           </div>
 
-          <div className="mt-auto">
+          <div className="mt-auto flex flex-col gap-3">
             <a
               href="https://www.amazon.in/s?k=biopapro+wooden+cutlery"
               target="_blank"
@@ -264,6 +264,33 @@ export default function AmazonSection() {
               <img src="/amazon-logo.svg" alt="amazon" width={200} height={60} style={{ display: "block", width: "200px", height: "60px", flexShrink: 0 }} />
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] flex-shrink-0">
                 Shop Now
+              </span>
+              <ExternalLink
+                size={12}
+                strokeWidth={2.5}
+                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+              />
+            </a>
+
+            <a
+              href="https://biopapro.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg transition-all duration-200"
+              style={{ border: `1.5px solid ${GREEN}`, color: GREEN, background: "transparent" }}
+              onMouseEnter={(e) => {
+                const el = e.currentTarget as HTMLElement;
+                el.style.background = GREEN;
+                el.style.color = CREAM;
+              }}
+              onMouseLeave={(e) => {
+                const el = e.currentTarget as HTMLElement;
+                el.style.background = "transparent";
+                el.style.color = GREEN;
+              }}
+            >
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
+                Shop on Website
               </span>
               <ExternalLink
                 size={12}
