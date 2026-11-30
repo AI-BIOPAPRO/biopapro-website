@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  serverExternalPackages: ["razorpay"],
   images: {
     remotePatterns: [
       // Product photography (Shopify CDN on the biopapro.com domain)
