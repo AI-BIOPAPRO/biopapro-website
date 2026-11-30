@@ -289,21 +289,6 @@ function ProductDrawer({ product, onClose }: { product: BioProduct; onClose: () 
                 Request Quote
                 <ArrowUpRight size={11} strokeWidth={2.5} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </Link>
-              {AMAZON_URLS[product.id] && (
-                <a
-                  href={AMAZON_URLS[product.id]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] rounded-lg transition-colors duration-200"
-                  style={{ background: "#FF9900", color: "#000" }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#E68900")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "#FF9900")}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/amazon-logo.svg" alt="amazon" width={53} height={16} style={{ display: "block" }} />
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]">Shop Now</span>
-                </a>
-              )}
             </div>
           </div>
         </div>
