@@ -261,7 +261,7 @@ export default function AmazonSection() {
               }
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/amazon-logo.svg" alt="amazon" width={90} height={27} style={{ display: "block", width: "90px", height: "27px", flexShrink: 0 }} />
+              <img src="/amazon-logo.svg" alt="amazon" width={160} height={48} style={{ display: "block", width: "160px", height: "48px", flexShrink: 0 }} />
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] flex-shrink-0">
                 Shop Now
               </span>
