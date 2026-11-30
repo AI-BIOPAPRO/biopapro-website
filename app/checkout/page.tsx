@@ -31,12 +31,45 @@ const INK    = "#1A1208";
 const MUTED  = "#7A6B54";
 const ORANGE = "#E97316";
 
+// Field must live OUTSIDE CheckoutPage — defining it inside causes React to
+// remount the input on every render, immediately dropping keyboard focus.
+function Field({
+  label, name, type = "text", placeholder, value, error, onChange,
+}: {
+  label: string; name: string; type?: string; placeholder?: string;
+  value: string; error?: string; onChange: (v: string) => void;
+}) {
+  return (
+    <div>
+      <label className="block font-mono text-[10px] uppercase tracking-[0.2em] mb-1.5" style={{ color: MUTED }}>
+        {label}
+      </label>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full px-4 py-3 rounded-xl text-[14px] outline-none transition-all duration-200"
+        style={{
+          background:  CREAM2,
+          border:      `1.5px solid ${error ? "#B5533C" : "rgba(26,71,49,0.15)"}`,
+          color:       INK,
+          fontFamily:  "'Outfit', sans-serif",
+        }}
+        onFocus={(e) => (e.currentTarget.style.borderColor = GREEN)}
+        onBlur={(e)  => (e.currentTarget.style.borderColor = error ? "#B5533C" : "rgba(26,71,49,0.15)")}
+      />
+      {error && <p className="font-mono text-[10px] mt-1" style={{ color: "#B5533C" }}>{error}</p>}
+    </div>
+  );
+}
+
 export default function CheckoutPage() {
   const router                  = useRouter();
   const { items, total, clearCart } = useCart();
   const [loading, setLoading]   = useState(false);
   const [form, setForm]         = useState({ name: "", email: "", phone: "", address: "", pincode: "", city: "" });
-  const [errors, setErrors]     = useState<Partial<typeof form>>({});
+  const [errors, setErrors]     = useState<Partial<typeof form>>();
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -66,7 +99,7 @@ export default function CheckoutPage() {
   }
 
   function validate() {
-    const e: Partial<typeof form> = {};
+    const e: Partial<Record<keyof typeof form, string>> = {};
     if (!form.name.trim())    e.name    = "Required";
     if (!form.phone.trim() || !/^[6-9]\d{9}$/.test(form.phone)) e.phone = "Enter valid 10-digit mobile";
     if (!form.address.trim()) e.address = "Required";
@@ -122,33 +155,11 @@ export default function CheckoutPage() {
     }
   }
 
-  function Field({ label, name, type = "text", placeholder }: { label: string; name: keyof typeof form; type?: string; placeholder?: string }) {
-    return (
-      <div>
-        <label className="block font-mono text-[10px] uppercase tracking-[0.2em] mb-1.5" style={{ color: MUTED }}>
-          {label}
-        </label>
-        <input
-          type={type}
-          value={form[name]}
-          onChange={(e) => setForm((p) => ({ ...p, [name]: e.target.value }))}
-          placeholder={placeholder}
-          className="w-full px-4 py-3 rounded-xl text-[14px] outline-none transition-all duration-200"
-          style={{
-            background:  CREAM2,
-            border:      `1.5px solid ${errors[name] ? "#B5533C" : "rgba(26,71,49,0.15)"}`,
-            color:       INK,
-            fontFamily:  "'Outfit', sans-serif",
-          }}
-          onFocus={(e)  => (e.currentTarget.style.borderColor = GREEN)}
-          onBlur={(e)   => (e.currentTarget.style.borderColor = errors[name] ? "#B5533C" : "rgba(26,71,49,0.15)")}
-        />
-        {errors[name] && (
-          <p className="font-mono text-[10px] mt-1" style={{ color: "#B5533C" }}>{errors[name]}</p>
-        )}
-      </div>
-    );
-  }
+  const field = (name: keyof typeof form) => ({
+    value:    form[name],
+    error:    errors?.[name],
+    onChange: (v: string) => setForm((p) => ({ ...p, [name]: v })),
+  });
 
   return (
     <main className="min-h-screen" style={{ background: CREAM }}>
@@ -184,13 +195,13 @@ export default function CheckoutPage() {
             </h1>
 
             <div className="flex flex-col gap-5">
-              <Field label="Full Name *"       name="name"    placeholder="Rahul Sharma" />
-              <Field label="Mobile Number *"   name="phone"   type="tel" placeholder="9876543210" />
-              <Field label="Email (optional)"  name="email"   type="email" placeholder="you@example.com" />
-              <Field label="Delivery Address *" name="address" placeholder="Flat / Building / Street" />
+              <Field label="Full Name *"        name="name"    placeholder="Rahul Sharma"              {...field("name")} />
+              <Field label="Mobile Number *"    name="phone"   type="tel" placeholder="9876543210"     {...field("phone")} />
+              <Field label="Email (optional)"   name="email"   type="email" placeholder="you@example.com" {...field("email")} />
+              <Field label="Delivery Address *" name="address" placeholder="Flat / Building / Street"  {...field("address")} />
               <div className="grid grid-cols-2 gap-4">
-                <Field label="Pincode *" name="pincode" placeholder="400001" />
-                <Field label="City *"    name="city"    placeholder="Mumbai" />
+                <Field label="Pincode *" name="pincode" placeholder="400001" {...field("pincode")} />
+                <Field label="City *"    name="city"    placeholder="Mumbai"  {...field("city")} />
               </div>
             </div>
 
