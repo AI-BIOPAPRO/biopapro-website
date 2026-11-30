@@ -12,6 +12,7 @@ import ProductEcosystem         from "@/components/home/ProductEcosystem";
 import MarqueeStrip             from "@/components/home/MarqueeStrip";
 import GlobalPresence           from "@/components/home/GlobalPresence";
 import Certifications           from "@/components/home/Certifications";
+import AmazonSection            from "@/components/home/AmazonSection";
 import ContactTeaser            from "@/components/home/ContactTeaser";
 
 export const metadata: Metadata = {
@@ -99,6 +100,9 @@ export default function HomePage() {
 
       {/* S9  — Certifications: trust vault — FSC, ISO 9001/14001/45001, BRCGS */}
       <Certifications />
+
+      {/* S11 — How to Order: B2B wholesale vs Amazon retail split panel */}
+      <AmazonSection />
 
       {/* S10 — Contact: export partnership enquiry form */}
       <ContactTeaser />

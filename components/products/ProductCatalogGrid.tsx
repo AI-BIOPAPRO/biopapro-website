@@ -19,6 +19,15 @@ import {
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+// Products available on Amazon India — keyed by product id
+const AMAZON_URLS: Record<string, string> = {
+  "fork-140":  "https://www.amazon.in/dp/B0HHHXTSTW",
+  "spoon-140": "https://www.amazon.in/dp/B0HHHRVZD2",
+  "spoon-160": "https://www.amazon.in/dp/B0HHHLCJJC",
+  "knife-165": "https://www.amazon.in/dp/B0HHHSQ4D1",
+  "spork-160": "https://www.amazon.in/dp/B0HHHLBJGR",
+};
+
 const CREAM  = "#F5F0E6";
 const CREAM2 = "#EDE5D4";
 const GREEN  = "#1A4731";
@@ -269,16 +278,36 @@ function ProductDrawer({ product, onClose }: { product: BioProduct; onClose: () 
             >
               MOQ {product.moq} · {product.pcsPerCarton.toLocaleString()} pcs per export carton
             </p>
-            <Link
-              href={`/contact?category=${encodeURIComponent(product.category)}&sku=${encodeURIComponent(product.name)}#inquiry-form`}
-              className="group inline-flex items-center gap-2 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors duration-200 rounded-lg"
-              style={{ background: ORANGE }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#C4580A")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = ORANGE)}
-            >
-              Request Quote
-              <ArrowUpRight size={11} strokeWidth={2.5} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={`/contact?category=${encodeURIComponent(product.category)}&sku=${encodeURIComponent(product.name)}#inquiry-form`}
+                className="group inline-flex items-center gap-2 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors duration-200 rounded-lg"
+                style={{ background: ORANGE }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#C4580A")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = ORANGE)}
+              >
+                Request Quote
+                <ArrowUpRight size={11} strokeWidth={2.5} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              </Link>
+              {AMAZON_URLS[product.id] && (
+                <a
+                  href={AMAZON_URLS[product.id]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] rounded-lg transition-colors duration-200"
+                  style={{ background: "#FF9900", color: "#000" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#E68900")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "#FF9900")}
+                >
+                  <svg width="52" height="16" viewBox="0 0 168 50" xmlns="http://www.w3.org/2000/svg" aria-label="amazon">
+                    <text x="2" y="34" fill="#000" fontSize="34" fontWeight="800" fontFamily="'Arial Black', Arial, sans-serif" letterSpacing="-0.5">amazon</text>
+                    <path d="M14 43 Q84 58 148 43" stroke="#000" strokeWidth="4" strokeLinecap="round" fill="none"/>
+                    <path d="M144 38 L148 43 L144 48" stroke="#000" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                  </svg>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]">Shop Now</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </motion.aside>
@@ -358,6 +387,23 @@ function ProductCard({
               style={{ background: "rgba(233,115,22,0.88)", color: "#fff" }}
             >
               Sleeved
+            </span>
+          </div>
+        )}
+
+        {/* Amazon available badge */}
+        {AMAZON_URLS[product.id] && !product.isIndividuallyPacked && (
+          <div className="absolute top-3 right-3 z-10">
+            <span
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md"
+              style={{ background: "rgba(255,153,0,0.92)", color: "#000" }}
+            >
+              {/* Amazon smile icon */}
+              <svg width="34" height="12" viewBox="0 0 168 50" xmlns="http://www.w3.org/2000/svg" aria-label="amazon">
+                <text x="2" y="34" fill="#000" fontSize="34" fontWeight="800" fontFamily="'Arial Black', Arial, sans-serif" letterSpacing="-0.5">amazon</text>
+                <path d="M14 43 Q84 58 148 43" stroke="#000" strokeWidth="4" strokeLinecap="round" fill="none"/>
+                <path d="M144 38 L148 43 L144 48" stroke="#000" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+              </svg>
             </span>
           </div>
         )}
