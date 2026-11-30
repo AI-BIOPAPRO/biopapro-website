@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { motion, useInView, AnimatePresence } from "motion/react";
 import { X, ArrowUpRight, ChevronRight, Package, Award } from "lucide-react";
 import SectionLabel from "@/components/shared/SectionLabel";
+import AddToCartButton from "@/components/shop/AddToCartButton";
 import { useScrollLock } from "@/lib/use-scroll-lock";
 import {
   PRODUCTS,
@@ -444,12 +445,29 @@ function ProductCard({
           style={{ borderColor: "rgba(26,71,49,0.1)" }}
         >
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: "rgba(122,107,84,0.6)" }}>
-              Min. Order
-            </span>
-            <p className="font-mono text-[10px] font-bold mt-0.5" style={{ color: INK }}>{product.moq}</p>
+            {product.retailPrice ? (
+              <>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: "rgba(122,107,84,0.6)" }}>
+                  Pack of {product.retailPackSize ?? product.pcsPerBag}
+                </span>
+                <p
+                  className="font-sans font-black text-[16px] mt-0.5 leading-none"
+                  style={{ fontFamily: "'Outfit', sans-serif", color: GREEN, letterSpacing: "-0.02em" }}
+                >
+                  ₹{product.retailPrice}
+                </p>
+              </>
+            ) : (
+              <>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: "rgba(122,107,84,0.6)" }}>
+                  Min. Order
+                </span>
+                <p className="font-mono text-[10px] font-bold mt-0.5" style={{ color: INK }}>{product.moq}</p>
+              </>
+            )}
           </div>
           <div className="flex items-center gap-1.5">
+            {product.retailPrice && <AddToCartButton product={product} />}
             <Link
               href={`/contact?category=${encodeURIComponent(product.category)}&sku=${encodeURIComponent(product.name)}#inquiry-form`}
               className="inline-flex items-center justify-center w-[30px] h-[30px] transition-all duration-200 rounded-lg"

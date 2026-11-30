@@ -8,6 +8,8 @@ import Footer from "@/components/layout/Footer";
 import StructuredData from "@/components/shared/StructuredData";
 import SplashProvider from "@/components/layout/SplashProvider";
 import NavigationProgress from "@/components/shared/NavigationProgress";
+import { CartProvider } from "@/lib/cart-context";
+import CartDrawer from "@/components/shop/CartDrawer";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -127,13 +129,16 @@ export default function RootLayout({
       <body>
         <StructuredData />
         <NavigationProgress />
-        <SplashProvider>
-          <SmoothScrollProvider>
-            <Navbar />
-            {children}
-            <Footer />
-          </SmoothScrollProvider>
-        </SplashProvider>
+        <CartProvider>
+          <SplashProvider>
+            <SmoothScrollProvider>
+              <Navbar />
+              {children}
+              <Footer />
+            </SmoothScrollProvider>
+          </SplashProvider>
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

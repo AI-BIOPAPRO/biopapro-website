@@ -1,6 +1,6 @@
-/**
+﻿/**
  * Biopapro Product Catalog
- * Source: Live audit of biopapro.com — all data is real
+ * Source: Live audit of biopapro.com â€” all data is real
  * CDN base: https://biopapro.com/cdn/shop/
  */
 
@@ -67,6 +67,8 @@ export interface BioProduct {
   galleryImages: string[];
   isIndividuallyPacked?: boolean;
   highlight?: boolean;
+  retailPrice?: number;      // â‚¹ per retail pack
+  retailPackSize?: number;   // pcs per retail pack (default: pcsPerBag)
 }
 
 export interface ProductFamily {
@@ -84,16 +86,18 @@ export interface ProductFamily {
 const CDN = "https://biopapro.com/cdn/shop";
 
 export const PRODUCTS: BioProduct[] = [
-  // ── FORKS ──────────────────────────────────────────────────────────────────
+  // â”€â”€ FORKS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "fork-140",
     name: "Wooden Fork 140mm",
     slug: "woodenfork140mm",
+    retailPrice: 249,
+    retailPackSize: 100,
     category: "Forks",
     length: "140mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -110,19 +114,21 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "fork-160",
+    retailPrice: 249,
+    retailPackSize: 100,
     name: "Wooden Fork 160mm",
     slug: "woodenfork160mm",
     category: "Forks",
     length: "160mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Standard 160mm birchwood fork built for everyday dine-in and takeaway volume. The size restaurants, cloud kitchens, and institutional canteens default to when they need one fork that works across the entire menu — starters, mains, and rice dishes alike.",
+      "Standard 160mm birchwood fork built for everyday dine-in and takeaway volume. The size restaurants, cloud kitchens, and institutional canteens default to when they need one fork that works across the entire menu â€” starters, mains, and rice dishes alike.",
     applications: ["Restaurants", "Hotels", "Food service", "Catering", "Cloud kitchens", "Food courts", "Canteens", "Institutional dining"],
     primaryImage: "/products/new/fork-160mm.jpg",
     galleryImages: [
@@ -141,13 +147,13 @@ export const PRODUCTS: BioProduct[] = [
     length: "160mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Individually OPP-sleeved 160mm birchwood fork. The single-unit seal matters wherever cutlery has to survive handling before it reaches the guest — airline trolleys, hotel room-service trays, hospital meal carts, and long-haul delivery bags — without anyone questioning if it's been touched.",
+      "Individually OPP-sleeved 160mm birchwood fork. The single-unit seal matters wherever cutlery has to survive handling before it reaches the guest â€” airline trolleys, hotel room-service trays, hospital meal carts, and long-haul delivery bags â€” without anyone questioning if it's been touched.",
     applications: ["Airlines", "Hotels", "Premium catering", "Healthcare", "Hospitals", "Room service", "Corporate gifting", "Food delivery"],
     isIndividuallyPacked: true,
     primaryImage: `${CDN}/products/W7_1.jpg?v=1665051920`,
@@ -158,22 +164,24 @@ export const PRODUCTS: BioProduct[] = [
     ],
   },
 
-  // ── SPOONS ─────────────────────────────────────────────────────────────────
+  // â”€â”€ SPOONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "spoon-110",
+    retailPrice: 199,
+    retailPackSize: 100,
     name: "Wooden Spoon 110mm",
     slug: "wooden-spoon-110mm",
     category: "Spoons",
     length: "110mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Compact 110mm spoon sized for single servings — ice cream tubs, yogurt cups, mini desserts, and tasting samples. The size dairy brands, gelaterias, and dessert parlors reach for when the spoon needs to disappear into the experience, not compete with it.",
+      "Compact 110mm spoon sized for single servings â€” ice cream tubs, yogurt cups, mini desserts, and tasting samples. The size dairy brands, gelaterias, and dessert parlors reach for when the spoon needs to disappear into the experience, not compete with it.",
     applications: ["Dairy", "Ice cream", "Desserts", "Sampling", "Ice cream parlors", "Bakeries & confectioneries", "Frozen yogurt shops", "Gelaterias"],
     primaryImage: "/products/new/spoon-110mm.jpg",
     galleryImages: [
@@ -183,20 +191,22 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "spoon-140",
+    retailPrice: 229,
+    retailPackSize: 100,
     name: "Wooden Spoon 140mm",
     slug: "wooden-spoon-140mm",
     category: "Spoons",
     length: "140mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Medium 140mm birchwood spoon balanced for everyday use — cereal, curd rice, salads, soups, and breakfast trays. The all-rounder size cloud kitchens and café chains standardize on so they don't have to stock a different spoon for every menu category.",
-    applications: ["Cafés", "Breakfast", "Soups", "Airlines", "Cloud kitchens", "Salad bars", "Food trucks", "Corporate cafeterias"],
+      "Medium 140mm birchwood spoon balanced for everyday use â€” cereal, curd rice, salads, soups, and breakfast trays. The all-rounder size cloud kitchens and cafÃ© chains standardize on so they don't have to stock a different spoon for every menu category.",
+    applications: ["CafÃ©s", "Breakfast", "Soups", "Airlines", "Cloud kitchens", "Salad bars", "Food trucks", "Corporate cafeterias"],
     primaryImage: "/products/new/spoon-140mm.jpg",
     galleryImages: [
       "/products/new/spoon-140mm.jpg",
@@ -205,19 +215,21 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "spoon-160",
+    retailPrice: 249,
+    retailPackSize: 100,
     name: "Wooden Spoon 160mm",
     slug: "wooden-spoon-160mm",
     category: "Spoons",
     length: "160mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Full-size 160mm birchwood spoon built for hot food — dal, sambar, gravies, and soups — without going soft or bending under weight. The size hospitals, canteens, and banquet caterers rely on for high-volume plated service where the spoon has to hold up meal after meal.",
+      "Full-size 160mm birchwood spoon built for hot food â€” dal, sambar, gravies, and soups â€” without going soft or bending under weight. The size hospitals, canteens, and banquet caterers rely on for high-volume plated service where the spoon has to hold up meal after meal.",
     applications: ["Restaurants", "Hotels", "Catering", "Institutions", "Canteens", "Hospitals", "Banquet halls", "Wedding catering"],
     primaryImage: "/products/new/spoon-160mm.jpg",
     galleryImages: [
@@ -236,13 +248,13 @@ export const PRODUCTS: BioProduct[] = [
     length: "110mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Individually OPP-sleeved 110mm birchwood spoon, sealed for the same reason a sealed water bottle reassures a guest — because it's changed hands before it reaches them. Standard on airline dessert trays, hospital meal carts, and hotel amenity kits.",
+      "Individually OPP-sleeved 110mm birchwood spoon, sealed for the same reason a sealed water bottle reassures a guest â€” because it's changed hands before it reaches them. Standard on airline dessert trays, hospital meal carts, and hotel amenity kits.",
     applications: ["Airlines", "Hotels", "Healthcare", "Premium catering", "Hospitals", "Room service", "Corporate gifting"],
     isIndividuallyPacked: true,
     primaryImage: `${CDN}/products/W3_1.jpg?v=1665051817`,
@@ -261,13 +273,13 @@ export const PRODUCTS: BioProduct[] = [
     length: "160mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Individually OPP-sleeved 160mm birchwood spoon — the full-size spoon for hot meals, sealed so it reaches the guest untouched. Made for airline meal trays, hospital food service, hotel room service, and takeaway meal kits.",
+      "Individually OPP-sleeved 160mm birchwood spoon â€” the full-size spoon for hot meals, sealed so it reaches the guest untouched. Made for airline meal trays, hospital food service, hotel room service, and takeaway meal kits.",
     applications: ["Airlines", "Hospitals", "Room service", "Takeaway meal kits", "Hotels", "Premium catering"],
     isIndividuallyPacked: true,
     primaryImage: `${CDN}/products/W3_1_a6553262-d845-4b67-858e-e826356b8630.jpg?v=1665051943`,
@@ -279,16 +291,18 @@ export const PRODUCTS: BioProduct[] = [
     ],
   },
 
-  // ── KNIVES ─────────────────────────────────────────────────────────────────
+  // â”€â”€ KNIVES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "knife-140",
+    retailPrice: 279,
+    retailPackSize: 100,
     name: "Wooden Knife 140mm",
     slug: "wooden-knife-140mm",
     category: "Knives",
     length: "140mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -306,19 +320,21 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "knife-165",
+    retailPrice: 299,
+    retailPackSize: 100,
     name: "Wooden Knife 165mm",
     slug: "woodenknife165mm",
     category: "Knives",
     length: "165mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Full-size 165mm birchwood knife with enough rigidity to cut through paneer, parathas, and firm proteins without flexing — a common failure point for thinner cutlery. The default choice for sit-down restaurants and banquet caterers plating full meals.",
+      "Full-size 165mm birchwood knife with enough rigidity to cut through paneer, parathas, and firm proteins without flexing â€” a common failure point for thinner cutlery. The default choice for sit-down restaurants and banquet caterers plating full meals.",
     applications: ["Restaurants", "Hotels", "Food service", "Catering", "Cloud kitchens", "Banquet halls", "Institutional dining"],
     primaryImage: "/products/new/knife-165mm.jpg",
     galleryImages: [
@@ -330,22 +346,24 @@ export const PRODUCTS: BioProduct[] = [
     highlight: true,
   },
 
-  // ── SPORKS ─────────────────────────────────────────────────────────────────
+  // â”€â”€ SPORKS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "spork-140",
+    retailPrice: 299,
+    retailPackSize: 100,
     name: "Wooden Spork 140mm",
     slug: "wooden-spork140mm",
     category: "Sporks",
     length: "140mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Compact 140mm spork — one utensil doing a spoon's and fork's job — built for meal formats with only room for one implement per pack: airline trays, single-serve meal kits, and outdoor events where fewer pieces means less to carry and less to throw away.",
+      "Compact 140mm spork â€” one utensil doing a spoon's and fork's job â€” built for meal formats with only room for one implement per pack: airline trays, single-serve meal kits, and outdoor events where fewer pieces means less to carry and less to throw away.",
     applications: ["Airlines", "Travel catering", "Fast casual", "Takeaway", "Meal kit services", "Picnics & outdoor events", "Food delivery"],
     primaryImage: "/products/new/spork-140mm.jpg",
     galleryImages: [
@@ -354,13 +372,15 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "spork-160",
+    retailPrice: 329,
+    retailPackSize: 100,
     name: "Wooden Spork 160mm",
     slug: "wooden-spork-160mm",
     category: "Sporks",
     length: "160mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -375,42 +395,46 @@ export const PRODUCTS: BioProduct[] = [
     ],
   },
 
-  // ── STIRRERS ───────────────────────────────────────────────────────────────
+  // â”€â”€ STIRRERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "stirrer-110",
+    retailPrice: 149,
+    retailPackSize: 100,
     name: "Wooden Stirrer 110mm",
     slug: "wooden-stirrer-190mm",
     category: "Stirrers",
     length: "110mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 500,
     bagsPerCarton: 100,
     pcsPerCarton: 50000,
     moq: "50,000 pcs",
     shortDescription:
-      "Compact 110mm coffee stirrer sized for espresso cups and small beverage formats. High-volume carton of 50,000 units, built for office pantries, co-working spaces, and compact café counters that go through stirrers by the thousand every week.",
-    applications: ["Espresso bars", "Offices", "Compact cafés", "Events", "Co-working spaces", "Hotel lobby cafés"],
+      "Compact 110mm coffee stirrer sized for espresso cups and small beverage formats. High-volume carton of 50,000 units, built for office pantries, co-working spaces, and compact cafÃ© counters that go through stirrers by the thousand every week.",
+    applications: ["Espresso bars", "Offices", "Compact cafÃ©s", "Events", "Co-working spaces", "Hotel lobby cafÃ©s"],
     primaryImage: "/products/new/coffee-stirrer-110mm.jpg",
     galleryImages: [
       "/products/new/coffee-stirrer-110mm.jpg",`${CDN}/products/W20.png?v=1662714572`],
   },
   {
     id: "stirrer-140",
+    retailPrice: 169,
+    retailPackSize: 100,
     name: "Wooden Stirrer 140mm",
     slug: "wooden-stirrer140mm",
     category: "Stirrers",
     length: "140mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 500,
     bagsPerCarton: 100,
     pcsPerCarton: 50000,
     moq: "50,000 pcs",
     shortDescription:
-      "Standard 140mm coffee stirrer — the size café chains and QSR counters default to because it fits every standard cup without needing a second size on hand. The single highest-volume SKU in the range for a reason.",
+      "Standard 140mm coffee stirrer â€” the size cafÃ© chains and QSR counters default to because it fits every standard cup without needing a second size on hand. The single highest-volume SKU in the range for a reason.",
     applications: ["Coffee chains", "QSR", "Hotels", "Catering", "Cloud kitchens", "Bakeries", "Corporate pantries"],
     primaryImage: "/products/new/coffee-stirrer-140mm.jpg",
     galleryImages: [
@@ -421,23 +445,25 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     // NOTE: the slug below ("...-110mm") still doesn't match this product's
-    // length — a pre-existing mismatch across the stirrer entries flagged
+    // length â€” a pre-existing mismatch across the stirrer entries flagged
     // separately for the boss to confirm before touching slugs/URLs.
     id: "stirrer-190",
+    retailPrice: 189,
+    retailPackSize: 100,
     name: "Wooden Stirrer 190mm",
     slug: "wooden-stirrer-110mm",
     category: "Stirrers",
     length: "190mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 500,
     bagsPerCarton: 100,
     pcsPerCarton: 50000,
     moq: "50,000 pcs",
     shortDescription:
-      "Long 190mm stirrer built to reach the bottom of tall glasses — cold brew, iced lattes, and layered beverages where a shorter stirrer just doesn't get there. Standard stock for premium cafés, hotel lounges, and bars serving tall-format drinks.",
-    applications: ["Specialty coffee", "Cold brew", "Hotels", "Premium cafés", "Bars", "Lounges"],
+      "Long 190mm stirrer built to reach the bottom of tall glasses â€” cold brew, iced lattes, and layered beverages where a shorter stirrer just doesn't get there. Standard stock for premium cafÃ©s, hotel lounges, and bars serving tall-format drinks.",
+    applications: ["Specialty coffee", "Cold brew", "Hotels", "Premium cafÃ©s", "Bars", "Lounges"],
     primaryImage: "/products/new/coffee-stirrer-190mm.jpg",
     galleryImages: [
       "/products/new/coffee-stirrer-190mm.jpg",
@@ -445,28 +471,30 @@ export const PRODUCTS: BioProduct[] = [
     ],
   },
 
-  // ── SCOOPS ─────────────────────────────────────────────────────────────────
+  // â”€â”€ SCOOPS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "scoop-95",
+    retailPrice: 199,
+    retailPackSize: 100,
     name: "Wooden Scoop 95mm",
     slug: "wooden-scoop-95",
     category: "Scoops",
     length: "95mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Compact 95mm birchwood scoop with a bowl-shaped head built for portion control — ice cream, gelato, loose spices, grains, and dry goods sampling. Sturdy enough to hold shape when scooping firmer, frozen product, unlike flat spoons pressed into scoop duty.",
+      "Compact 95mm birchwood scoop with a bowl-shaped head built for portion control â€” ice cream, gelato, loose spices, grains, and dry goods sampling. Sturdy enough to hold shape when scooping firmer, frozen product, unlike flat spoons pressed into scoop duty.",
     applications: ["Ice cream", "Gelato", "Sampling", "Dry goods", "Ice cream parlors", "Frozen dessert shops", "Bulk distributors & wholesalers"],
     primaryImage: "/products/new/scoop-95mm.jpg",
     galleryImages: ["/products/new/scoop-95mm.jpg"],
   },
 
-  // ── SKEWERS ────────────────────────────────────────────────────────────────
+  // â”€â”€ SKEWERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "skewer-7cm",
     name: "Gun Skewer 7cm",
@@ -475,14 +503,14 @@ export const PRODUCTS: BioProduct[] = [
     length: "70mm",
     material: "Birchwood",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
     moq: "20,000 pcs",
     shortDescription:
-      "Compact 7cm gun skewer built for mini-bite presentation — canapés, cocktail appetizers, and plated starters where the skewer is as much a styling tool as a utensil. The signature gun-tip shape holds food securely without piercing all the way through delicate bites.",
-    applications: ["Canapés", "Appetizers", "Events", "Banqueting", "Cocktail parties", "Wedding catering", "Hotel bars"],
+      "Compact 7cm gun skewer built for mini-bite presentation â€” canapÃ©s, cocktail appetizers, and plated starters where the skewer is as much a styling tool as a utensil. The signature gun-tip shape holds food securely without piercing all the way through delicate bites.",
+    applications: ["CanapÃ©s", "Appetizers", "Events", "Banqueting", "Cocktail parties", "Wedding catering", "Hotel bars"],
     primaryImage: "/products/new/gun-skewer-7cm.jpg",
     galleryImages: [
       "/products/new/gun-skewer-7cm.jpg",
@@ -491,19 +519,21 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "skewer-10cm",
+    retailPrice: 149,
+    retailPackSize: 100,
     name: "Gun Skewer 10cm",
     slug: "gun-skewers-10cm",
     category: "Skewers",
     length: "100mm",
     material: "Birchwood",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
     moq: "20,000 pcs",
     shortDescription:
-      "Standard 10cm gun skewer sized for kebabs, brochettes, and grilled street food — long enough to hold multiple pieces, short enough to grill evenly without charring the handle. A staple at food courts, night markets, and QSR grill counters.",
+      "Standard 10cm gun skewer sized for kebabs, brochettes, and grilled street food â€” long enough to hold multiple pieces, short enough to grill evenly without charring the handle. A staple at food courts, night markets, and QSR grill counters.",
     applications: ["Kebabs", "Street food", "Food courts", "Events", "Food trucks", "Night markets"],
     primaryImage: "/products/new/gun-skewer-10cm.jpg",
     galleryImages: [
@@ -515,19 +545,21 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "skewer-15cm",
+    retailPrice: 179,
+    retailPackSize: 100,
     name: "Gun Skewer 15cm",
     slug: "gun-skewers-15cm",
     category: "Skewers",
     length: "150mm",
     material: "Birchwood",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
     moq: "20,000 pcs",
     shortDescription:
-      "Mid-size 15cm gun skewer for satay, yakitori, and grill platters — long enough to plate as a centerpiece, sturdy enough to survive an open flame. The most popular skewer size across hospitality and banqueting worldwide, and the one Asian-cuisine restaurants keep in steady rotation.",
+      "Mid-size 15cm gun skewer for satay, yakitori, and grill platters â€” long enough to plate as a centerpiece, sturdy enough to survive an open flame. The most popular skewer size across hospitality and banqueting worldwide, and the one Asian-cuisine restaurants keep in steady rotation.",
     applications: ["Satay", "Yakitori", "Grill", "Hospitality", "Restaurants", "BBQ joints"],
     primaryImage: "/products/new/gun-skewer-15cm.jpg",
     galleryImages: [
@@ -543,42 +575,44 @@ export const PRODUCTS: BioProduct[] = [
     length: "210mm",
     material: "Birchwood",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
     moq: "20,000 pcs",
     shortDescription:
-      "Long 21cm gun skewer built for heavy proteins on professional grills — full cuts of meat, churrasco-style service, and BBQ platters where a shorter skewer would burn through before the food is done. The choice for steakhouses and outdoor grill events.",
+      "Long 21cm gun skewer built for heavy proteins on professional grills â€” full cuts of meat, churrasco-style service, and BBQ platters where a shorter skewer would burn through before the food is done. The choice for steakhouses and outdoor grill events.",
     applications: ["BBQ", "Churrasco", "Grill meats", "Street BBQ", "Steakhouses", "Outdoor catering"],
     primaryImage: "/products/new/gun-skewer-21cm.jpg",
     galleryImages: [
       "/products/new/gun-skewer-21cm.jpg",`${CDN}/products/W26_1.jpg?v=1664945885`],
   },
 
-  // ── SETS ───────────────────────────────────────────────────────────────────
+  // â”€â”€ SETS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "set-fork-knife-tissue",
-    name: "Set of 3 — Fork, Knife & Tissue",
+    retailPrice: 499,
+    retailPackSize: 50,
+    name: "Set of 3 â€” Fork, Knife & Tissue",
     slug: "set-of-3-items-fork-knife-and-tisue",
     category: "Sets",
     length: "160mm",
     material: "FSC Birchwood + Kraft Paper",
     finish: "OPP sleeve",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 50,
     bagsPerCarton: 10,
     pcsPerCarton: 500,
     moq: "500 sets",
     shortDescription:
-      "Complete 3-piece cutlery set — birchwood fork, knife, and tissue — pre-packed in a single OPP sleeve so nothing has to be assembled or picked separately at packing time. Drop one sleeve into a delivery bag, airline tray, or amenity kit and the cutlery is done.",
+      "Complete 3-piece cutlery set â€” birchwood fork, knife, and tissue â€” pre-packed in a single OPP sleeve so nothing has to be assembled or picked separately at packing time. Drop one sleeve into a delivery bag, airline tray, or amenity kit and the cutlery is done.",
     applications: ["Airlines", "Food delivery", "Hotels", "Premium takeaway", "Cloud kitchens", "Corporate meal programs", "Meal kit services"],
     primaryImage: "/products/real/set-fork-knife-tissue.jpg",
     galleryImages: ["/products/real/set-fork-knife-tissue.jpg"],
     highlight: true,
   },
 
-  // ── PAPER STRAWS ───────────────────────────────────────────────────────────
+  // â”€â”€ PAPER STRAWS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     id: "straw-6mm",
     name: "Paper Straws 6mm",
@@ -593,8 +627,8 @@ export const PRODUCTS: BioProduct[] = [
     pcsPerCarton: 50000,
     moq: "50,000 pcs",
     shortDescription:
-      "Standard 6mm paper straw for water, juices, and everyday cold beverages. Holds its structure for up to 3 hours submerged in liquid — the threshold that matters for table service, where a straw sitting through a long meal can't go soft halfway through.",
-    applications: ["Juice bars", "Cafés", "Hotels", "Restaurants", "Cloud kitchens", "Food delivery", "Corporate cafeterias"],
+      "Standard 6mm paper straw for water, juices, and everyday cold beverages. Holds its structure for up to 3 hours submerged in liquid â€” the threshold that matters for table service, where a straw sitting through a long meal can't go soft halfway through.",
+    applications: ["Juice bars", "CafÃ©s", "Hotels", "Restaurants", "Cloud kitchens", "Food delivery", "Corporate cafeterias"],
     primaryImage: `${CDN}/products/W40_1.jpg?v=1665051402`,
     galleryImages: [
       `${CDN}/products/W40_1.jpg?v=1665051402`,
@@ -616,7 +650,7 @@ export const PRODUCTS: BioProduct[] = [
     pcsPerCarton: 50000,
     moq: "50,000 pcs",
     shortDescription:
-      "Wide 8mm paper straw with reinforced multi-layer construction built for beverages a standard straw can't handle — thick milkshakes, smoothies, and bubble tea where tapioca pearls need to pass through without clogging or crushing the straw.",
+      "Wide 8mm paper straw with reinforced multi-layer construction built for beverages a standard straw can't handle â€” thick milkshakes, smoothies, and bubble tea where tapioca pearls need to pass through without clogging or crushing the straw.",
     applications: ["Bubble tea", "Milkshakes", "Smoothies", "QSR", "Dessert parlors", "Food trucks"],
     primaryImage: `${CDN}/products/W38_1.jpg?v=1665051710`,
     galleryImages: [
@@ -639,7 +673,7 @@ export const PRODUCTS: BioProduct[] = [
     pcsPerCarton: 50000,
     moq: "50,000 pcs",
     shortDescription:
-      "Extra-wide 10mm paper straw built for beverages with something to pull through, not just liquid — slushies, fruit chunks, and layered cocktails. The size premium bars and resort beverage programs stock when a standard straw would bottleneck the drink.",
+      "Extra-wide 10mm paper straw built for beverages with something to pull through, not just liquid â€” slushies, fruit chunks, and layered cocktails. The size premium bars and resort beverage programs stock when a standard straw would bottleneck the drink.",
     applications: ["Slushies", "Premium beverages", "Fruit drinks", "Bars", "Juice bars", "Resorts"],
     primaryImage: `${CDN}/products/W40_1.jpg?v=1665051402`,
     galleryImages: [
@@ -649,6 +683,8 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "straw-6mm-wrapped",
+    retailPrice: 199,
+    retailPackSize: 100,
     name: "Paper Straws 6mm Wrapped",
     slug: "6mm-paper-straws-wrapped",
     category: "Paper Straws",
@@ -661,8 +697,8 @@ export const PRODUCTS: BioProduct[] = [
     pcsPerCarton: 10000,
     moq: "10,000 pcs",
     shortDescription:
-      "Standard 6mm paper straw, individually paper-wrapped so each one stays sealed until the guest opens it. For takeaway and delivery orders, hotels, and cafés where straws are handed out loose.",
-    applications: ["Takeaway", "Food delivery", "Hotels", "Cafés", "QSR", "Juice bars"],
+      "Standard 6mm paper straw, individually paper-wrapped so each one stays sealed until the guest opens it. For takeaway and delivery orders, hotels, and cafÃ©s where straws are handed out loose.",
+    applications: ["Takeaway", "Food delivery", "Hotels", "CafÃ©s", "QSR", "Juice bars"],
     primaryImage: `${CDN}/products/W34_1.jpg?v=1665051635`,
     galleryImages: [
       `${CDN}/products/W34_1.jpg?v=1665051635`,
@@ -671,6 +707,8 @@ export const PRODUCTS: BioProduct[] = [
   },
   {
     id: "straw-8mm-wrapped",
+    retailPrice: 219,
+    retailPackSize: 100,
     name: "Paper Straws 8mm Wrapped",
     slug: "8mm-paper-straws-wrapped",
     category: "Paper Straws",
@@ -684,7 +722,7 @@ export const PRODUCTS: BioProduct[] = [
     moq: "5,000 pcs",
     shortDescription:
       "Wider 8mm paper straw, individually paper-wrapped for hygiene. Sized for shakes, smoothies, and cold coffees served in takeaway and delivery, where each straw needs to arrive sealed.",
-    applications: ["Milkshakes", "Smoothies", "Cold coffee", "Takeaway", "Food delivery", "Cafés"],
+    applications: ["Milkshakes", "Smoothies", "Cold coffee", "Takeaway", "Food delivery", "CafÃ©s"],
     primaryImage: `${CDN}/products/W34_1_1b4186f3-768f-4e35-9905-067948b50ad7.jpg?v=1665051752`,
     galleryImages: [
       `${CDN}/products/W34_1_1b4186f3-768f-4e35-9905-067948b50ad7.jpg?v=1665051752`,
@@ -699,7 +737,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "90mm",
     material: "Birchwood",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -718,7 +756,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "120mm",
     material: "Birchwood",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -737,7 +775,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "180mm",
     material: "Birchwood",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -756,7 +794,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "200mm",
     material: "Birchwood",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -775,7 +813,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "90mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -794,7 +832,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "170mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -813,7 +851,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "165mm",
     material: "FSC Birchwood",
     finish: "Natural smooth, premium finish",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -833,7 +871,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "186mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -852,7 +890,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "183mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -871,7 +909,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "85mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -890,7 +928,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "170mm",
     material: "Bamboo",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -909,7 +947,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "165mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -928,7 +966,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "170mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -947,7 +985,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "165mm",
     material: "FSC Birchwood",
     finish: "Natural smooth, premium finish",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -967,7 +1005,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "170mm",
     material: "Bamboo",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -986,7 +1024,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "105mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1005,7 +1043,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "160mm",
     material: "FSC Birchwood",
     finish: "Natural smooth, premium finish",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1025,7 +1063,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "96mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1044,7 +1082,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "100mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1063,7 +1101,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "140mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1082,7 +1120,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "160mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1101,7 +1139,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "165mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1120,7 +1158,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "175mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1139,7 +1177,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "186mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1158,7 +1196,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "170mm",
     material: "Bamboo",
     finish: "Natural",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1177,7 +1215,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "110mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 500,
     bagsPerCarton: 100,
     pcsPerCarton: 50000,
@@ -1197,7 +1235,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "140mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 500,
     bagsPerCarton: 100,
     pcsPerCarton: 50000,
@@ -1217,7 +1255,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "150mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 500,
     bagsPerCarton: 100,
     pcsPerCarton: 50000,
@@ -1236,7 +1274,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "195mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 500,
     bagsPerCarton: 100,
     pcsPerCarton: 50000,
@@ -1255,7 +1293,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "94mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1274,7 +1312,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "114mm",
     material: "FSC Birchwood",
     finish: "Natural smooth, straight edge",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1293,7 +1331,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "114mm",
     material: "FSC Birchwood",
     finish: "Natural smooth, round edge",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1312,7 +1350,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "75mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1331,7 +1369,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "90mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1350,7 +1388,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "150mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1369,7 +1407,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "102mm (4 inch)",
     material: "Bamboo",
     finish: "Natural, pointed tip",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1388,7 +1426,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "152mm (6 inch)",
     material: "Bamboo",
     finish: "Natural, pointed tip",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1407,7 +1445,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "178mm (7 inch)",
     material: "Bamboo",
     finish: "Natural, pointed tip",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1426,7 +1464,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "203mm (8 inch)",
     material: "Bamboo",
     finish: "Natural, pointed tip",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1445,7 +1483,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "254mm (10 inch)",
     material: "Bamboo",
     finish: "Natural, pointed tip",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1464,7 +1502,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "305mm (12 inch)",
     material: "Bamboo",
     finish: "Natural, pointed tip",
-    certifications: ["FSC®", "ISO 9001"],
+    certifications: ["FSCÂ®", "ISO 9001"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1483,7 +1521,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "100mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1502,7 +1540,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "150mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1521,7 +1559,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "200mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 200,
     bagsPerCarton: 100,
     pcsPerCarton: 20000,
@@ -1540,7 +1578,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "93mm",
     material: "FSC Birchwood",
     finish: "Natural smooth, straight edge",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1559,7 +1597,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "93mm",
     material: "FSC Birchwood",
     finish: "Natural smooth, round edge",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1578,7 +1616,7 @@ export const PRODUCTS: BioProduct[] = [
     length: "65mm",
     material: "FSC Birchwood",
     finish: "Natural smooth",
-    certifications: ["FSC®", "ISO 9001", "ISO 14001", "BRCGS"],
+    certifications: ["FSCÂ®", "ISO 9001", "ISO 14001", "BRCGS"],
     pcsPerBag: 100,
     bagsPerCarton: 100,
     pcsPerCarton: 10000,
@@ -1591,7 +1629,7 @@ export const PRODUCTS: BioProduct[] = [
   },
 ];
 
-// ── Product Families ────────────────────────────────────────────────────────
+// â”€â”€ Product Families â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export const PRODUCT_FAMILIES: ProductFamily[] = [
   {
@@ -1599,7 +1637,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     category: "Forks",
     headline: "Birchwood Forks",
     description:
-      "Precision-stamped from FSC-certified birchwood. Available in 140mm and 160mm profiles with bulk or individual OPP sleeving options — from airline meal trays to full restaurant service. 10,000 units per export carton.",
+      "Precision-stamped from FSC-certified birchwood. Available in 140mm and 160mm profiles with bulk or individual OPP sleeving options â€” from airline meal trays to full restaurant service. 10,000 units per export carton.",
     applications: ["Airlines", "Restaurants", "Hotels", "Catering", "Cloud Kitchens", "Food Delivery", "Healthcare", "Corporate Cafeterias"],
     moqRange: "10,000 pcs",
     skuCount: 10,
@@ -1611,8 +1649,8 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     category: "Spoons",
     headline: "Birchwood Spoons",
     description:
-      "Four sizes: 110mm, 140mm, and 160mm bulk — plus individually sleeved 110mm for premium service. Heat-resistant for hot food and soup service, and sized right down for desserts and single servings.",
-    applications: ["Dairy", "Cafés", "Hotels", "Food Service", "Ice Cream Parlors", "Hospitals", "Institutions", "Cloud Kitchens"],
+      "Four sizes: 110mm, 140mm, and 160mm bulk â€” plus individually sleeved 110mm for premium service. Heat-resistant for hot food and soup service, and sized right down for desserts and single servings.",
+    applications: ["Dairy", "CafÃ©s", "Hotels", "Food Service", "Ice Cream Parlors", "Hospitals", "Institutions", "Cloud Kitchens"],
     moqRange: "10,000 pcs",
     skuCount: 13,
     heroImage: `${CDN}/collections/C5.png?v=1662374075`,
@@ -1647,7 +1685,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     category: "Stirrers",
     headline: "Coffee Stirrers",
     description:
-      "110mm, 140mm, and 190mm birchwood stirrers. 50,000 units per carton. The highest-volume SKU — ideal for coffee chains and large hospitality groups, right down to office pantries and specialty cafés.",
+      "110mm, 140mm, and 190mm birchwood stirrers. 50,000 units per carton. The highest-volume SKU â€” ideal for coffee chains and large hospitality groups, right down to office pantries and specialty cafÃ©s.",
     applications: ["Coffee Chains", "Hotels", "Offices", "Catering", "QSR", "Specialty Coffee", "Bars & Lounges", "Corporate Pantries"],
     moqRange: "50,000 pcs",
     skuCount: 7,
@@ -1659,7 +1697,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     category: "Skewers",
     headline: "Gun Skewers",
     description:
-      "7cm, 10cm, 15cm, and 21cm birchwood skewers with signature gun-tip profile. 20,000 units per carton. Sized from cocktail canapés up to full BBQ cuts, for grill, street food, and banqueting worldwide.",
+      "7cm, 10cm, 15cm, and 21cm birchwood skewers with signature gun-tip profile. 20,000 units per carton. Sized from cocktail canapÃ©s up to full BBQ cuts, for grill, street food, and banqueting worldwide.",
     applications: ["Grill", "BBQ", "Street Food", "Banqueting", "Food Courts", "Steakhouses", "Events", "Hospitality"],
     moqRange: "20,000 pcs",
     skuCount: 8,
@@ -1671,7 +1709,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     category: "Sets",
     headline: "Cutlery Sets",
     description:
-      "Pre-packed fork, knife, and tissue in OPP sleeves. 500 sets per carton. One sleeve drops straight into a delivery bag, airline tray, or amenity kit — nothing to assemble at packing time.",
+      "Pre-packed fork, knife, and tissue in OPP sleeves. 500 sets per carton. One sleeve drops straight into a delivery bag, airline tray, or amenity kit â€” nothing to assemble at packing time.",
     applications: ["Airlines", "Food Delivery", "Hotels", "Premium Takeaway", "Cloud Kitchens", "Corporate Meal Programs", "Meal Kit Services"],
     moqRange: "500 sets",
     skuCount: 1,
@@ -1683,8 +1721,8 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     category: "Paper Straws",
     headline: "Paper Straws",
     description:
-      "6mm, 8mm, and 10mm food-grade kraft paper straws. 50,000 units per carton. Holds integrity for 3+ hours — from thin juices to thick bubble tea. ISO 9001 and BRCGS certified manufacturing.",
-    applications: ["Juice Bars", "Cafés", "QSR", "Bubble Tea", "Hotels", "Restaurants", "Food Delivery", "Bars"],
+      "6mm, 8mm, and 10mm food-grade kraft paper straws. 50,000 units per carton. Holds integrity for 3+ hours â€” from thin juices to thick bubble tea. ISO 9001 and BRCGS certified manufacturing.",
+    applications: ["Juice Bars", "CafÃ©s", "QSR", "Bubble Tea", "Hotels", "Restaurants", "Food Delivery", "Bars"],
     moqRange: "50,000 pcs",
     skuCount: 5,
     heroImage: `${CDN}/products/W40_1.jpg?v=1665051402`,
@@ -1695,7 +1733,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     category: "Ice Cream",
     headline: "Ice Cream & Scoops",
     description:
-      "Wooden ice cream sticks, spoons, and scoops in multiple sizes — from 75mm sampling spoons to 114mm bar sticks. Contact our team for pricing and minimum order quantity.",
+      "Wooden ice cream sticks, spoons, and scoops in multiple sizes â€” from 75mm sampling spoons to 114mm bar sticks. Contact our team for pricing and minimum order quantity.",
     applications: ["Ice Cream Manufacturing", "Dairy", "Frozen Dessert Brands", "Ice Cream Parlors"],
     moqRange: "Contact us",
     skuCount: 6,
@@ -1716,7 +1754,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
   },
 ];
 
-// ── Helper utilities ────────────────────────────────────────────────────────
+// â”€â”€ Helper utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export function getProductsByCategory(category: ProductCategory): BioProduct[] {
   return PRODUCTS.filter((p) => p.category === category);
@@ -1737,7 +1775,7 @@ export function getFamilyByCategory(category: ProductCategory): ProductFamily | 
 export const CERTIFICATIONS_LIST = [
   {
     id: "fsc",
-    name: "FSC® 100%",
+    name: "FSCÂ® 100%",
     fullName: "Forest Stewardship Council",
     description: "Chain of custody certified. All birchwood sourced from responsibly managed forests.",
     scope: "All birchwood products",
@@ -1771,3 +1809,4 @@ export const CERTIFICATIONS_LIST = [
     scope: "Manufacturing facility",
   },
 ];
+

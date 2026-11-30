@@ -5,10 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll } from "motion/react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, ShoppingCart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { COMPANY_FACTS } from "@/lib/company-facts";
 import { useScrollLock } from "@/lib/use-scroll-lock";
+import { useCart } from "@/lib/cart-context";
 
 const NAV_LINKS = [
   { label: "Home",            href: "/"                },
@@ -26,6 +27,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { count, openCart } = useCart();
   const { scrollYProgress } = useScroll();
   const mobileNavRef = useRef<HTMLElement>(null);
 
@@ -110,8 +112,8 @@ export default function Navbar() {
               ))}
             </nav>
 
-            {/* ── CTA + mobile toggle ── */}
-            <div className="flex items-center gap-4">
+            {/* ── CTA + cart + mobile toggle ── */}
+            <div className="flex items-center gap-3">
               <Link
                 href="/contact"
                 className="hidden lg:flex items-center gap-2 px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] flex-shrink-0 transition-colors duration-200"
@@ -122,6 +124,26 @@ export default function Navbar() {
                 Request Quote
                 <ArrowUpRight size={11} strokeWidth={2.5} />
               </Link>
+
+              {/* Cart button */}
+              <button
+                onClick={openCart}
+                className="relative flex items-center justify-center w-10 h-10 rounded-lg transition-colors duration-150"
+                style={{ border: "1px solid rgba(26,71,49,0.14)", color: "#1A1208" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(26,71,49,0.07)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+                aria-label="Open cart"
+              >
+                <ShoppingCart size={16} strokeWidth={2} />
+                {count > 0 && (
+                  <span
+                    className="absolute -top-1 -right-1 inline-flex items-center justify-center w-4 h-4 rounded-full font-mono text-[9px] font-bold"
+                    style={{ background: "#E97316", color: "#fff" }}
+                  >
+                    {count}
+                  </span>
+                )}
+              </button>
 
               <button
                 onClick={() => setMenuOpen((v) => !v)}
